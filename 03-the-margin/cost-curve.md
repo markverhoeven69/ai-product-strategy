@@ -4,33 +4,60 @@
 > assumption or a derived estimate. None is an observed cost, price, margin or
 > revenue. The product has not been launched.
 
-## 1. Unit-cost assumptions (per active user per month)
+## 1. What this model does and does not cover
+
+| Layer | What it includes | Status in this model |
+|---|---|---|
+| **AI inference cost** | Model calls (small and frontier models) | **Estimated**, in USD as originally drafted |
+| **Variable product COGS** | Inference + infrastructure + data and storage + human safety review | **Estimated** per active user per month |
+| **Contribution margin** | Net revenue (after VAT and payment or app-store fees) minus variable COGS, customer support and acquisition | **Not modelled** |
+| **Profitability** | Contribution minus fixed costs (team, compliance, overheads) | **Not modelled** |
+
+No margin, revenue, break-even or profitability figure is claimed.
+
+## 2. Assumptions
+
+### AI inference (originally drafted in USD)
 
 | Assumption | Value | Basis |
 |---|---|---|
-| AI requests per active user | 150 | About 3–5 interactions per day |
+| AI requests per active user per month | 150 | About 3–5 interactions per day |
 | Share routed to a small model | 80% | Reminders, goal tracking, summaries, FAQ |
 | Share routed to a frontier model | 20% | Personalised plans, multi-step coaching, emotional-support conversations |
-| Cost per small-model request | €0.002 | Planning estimate |
-| Cost per frontier-model request | €0.007 | Planning estimate |
+| Cost per small-model request | $0.002 | Planning estimate (not checked against current provider prices) |
+| Cost per frontier-model request | $0.007 | Planning estimate (not checked against current provider prices) |
 
-The per-request estimates were first drafted in US dollars. They are carried
-over here at the same nominal value as euro planning estimates and need
-re-pricing against current provider rates before any decision.
+### Other variable costs (originally drafted in EUR)
 
-## 2. Derived cost per active user per month
-
-| Cost line | Calculation | € / user / month |
+| Assumption | € / active user / month | Covers |
 |---|---|---|
-| Small-model inference | 150 × 80% × €0.002 | 0.24 |
-| Frontier-model inference | 150 × 20% × €0.007 | 0.21 |
-| **Inference subtotal** | blended €0.003 per request | **0.45** |
-| Infrastructure | hosting, API gateway, monitoring | 0.50 |
-| Data and storage | profiles, history, embeddings | 0.20 |
-| Human review | occasional edge-case and safety review | 0.20 |
-| **Total variable cost (baseline)** | | **1.35** |
+| Infrastructure | 0.50 | Hosting, API gateway, monitoring |
+| Data and storage | 0.20 | Profiles, history, embeddings |
+| Human review | 0.20 | Occasional edge-case and safety review |
 
-## 3. Cascading strategy
+### Exchange rate
+
+| Assumption | Value | Source |
+|---|---|---|
+| EUR/USD | **1 EUR = 1.088 USD** | European Central Bank euro foreign exchange reference rate, **9 December 2026** (ECB Data Portal, series `EXR.D.USD.EUR.SP00.A`) |
+
+The rate is used only to convert the USD inference estimate into euros. It is a
+point-in-time reference, not a forecast.
+
+## 3. Derived cost per active user per month
+
+| Line | Calculation | Result |
+|---|---|---|
+| Small-model inference | 150 × 80% × $0.002 | $0.24 |
+| Frontier-model inference | 150 × 20% × $0.007 | $0.21 |
+| **AI inference cost** | $0.24 + $0.21 | **$0.45 ≈ €0.41** (÷ 1.088) |
+| Infrastructure, data and storage, human review | €0.50 + €0.20 + €0.20 | €0.90 |
+| **Variable product COGS** | €0.41 + €0.90 | **≈ €1.31** |
+
+AI inference is about one third of estimated variable COGS. Infrastructure is
+the largest single line.
+
+## 4. Cascading strategy
 
 Use the least expensive model that is reliable enough for each task.
 
@@ -50,7 +77,7 @@ Use the least expensive model that is reliable enough for each task.
 
 The 80/20 split is a design target. It has not been measured.
 
-## 4. Bundling strategy
+## 5. Bundling strategy
 
 ### Core value — included in every tier
 
@@ -79,13 +106,13 @@ The 80/20 split is a design target. It has not been measured.
 expected to use it. Expected usage of the high-cost features was estimated at
 15–25% of users, so they belong in higher tiers rather than the base plan.
 
-## 5. Proposed pricing scenario
+## 6. Proposed pricing scenario
 
-| Tier | Proposed list price | Adds |
+| Tier | Proposed list price per month | Adds |
 |---|---|---|
-| **Essential** | €12.99 / month | AI lifestyle coach, daily guidance and check-ins, goal tracking, weekly summaries, habit and progress insights |
-| **Pro** | €19.99 / month | Extended coaching conversations, personalised action plans, predictive insights, priority access to frontier models |
-| **Agent** | €34.99 / month | Deep analysis workflows, personalised nutrition planning, wearable integrations, continuous monitoring and follow-up |
+| **Essential** | €12.99 | AI lifestyle coach, daily guidance and check-ins, goal tracking, weekly summaries, habit and progress insights |
+| **Pro** | €19.99 | Extended coaching conversations, personalised action plans, predictive insights, priority access to frontier models |
+| **Agent** | €34.99 | Deep analysis workflows, personalised nutrition planning, wearable integrations, continuous monitoring and follow-up |
 
 Agent-tier workflows carry the highest and least predictable cost. They should
 be capped or metered; a per-unit price has not been set.
@@ -94,32 +121,41 @@ be capped or metered; a per-unit price has not been set.
 Subscription tiers keep revenue predictable, while expensive AI workflows sit
 in the tiers that pay for them.
 
-## 6. Variable cost as a share of list price
+## 7. Variable product COGS as a share of list price
 
-| Tier | Baseline cost (€1.35) | Provider prices +50% (€1.58) | Inference cost ×3 (€2.25) |
-|---|---|---|---|
-| Essential — €12.99 | 10% | 12% | 17% |
-| Pro — €19.99 | 7% | 8% | 11% |
-| Agent — €34.99 | 4%* | 4.5%* | 6%* |
+| Scenario | Variable COGS | Essential (€12.99) | Pro (€19.99) | Agent (€34.99)* |
+|---|---|---|---|---|
+| Baseline | €1.31 | 10.1% | 6.6% | 3.8% |
+| Provider prices +50% | €1.52 | 11.7% | 7.6% | 4.3% |
+| Inference cost ×3 | €2.14 | 16.5% | 10.7% | 6.1% |
+| Sensitivity: EUR/USD at parity (1.00) | €1.35 | 10.4% | 6.8% | 3.9% |
+
+Formula: variable COGS ÷ list price. Inference scenarios multiply only the
+inference line ($0.45 ÷ 1.088); the €0.90 of other variable costs is unchanged.
 
 \* Lower bound only. The model applies the same usage to every tier. Pro and
 Agent users are expected to use more frontier-model and agentic workflows,
 which have not been modelled.
 
-**Not included:** VAT, payment or app-store fees, customer support, user
-acquisition and fixed team costs. These shares are therefore **not gross
-margins**, and no margin, revenue or break-even figure is claimed.
+These shares are **not gross or contribution margins**. List prices may include
+VAT, and payment or app-store fees, support, acquisition and fixed costs are
+not included (see section 1).
 
-## 7. What must be validated before this model is used for a decision
+## 8. What must be validated before this model is used for a decision
 
 1. Real usage per tier, especially frontier-model and agentic workflows.
-2. Current provider prices and the routing split that is actually achieved.
+2. Current provider prices, and the routing split actually achieved.
 3. The cost and frequency of human safety review.
-4. Willingness to pay for each tier.
-5. Retention per tier, which determines lifetime value.
+4. Whether list prices include VAT, and the payment or app-store fees per
+   channel.
+5. Willingness to pay for each tier, and retention per tier.
 
 ## Reconciliation note
 
 Earlier versions of this case contained margin, revenue and break-even figures
-that did not reconcile with each other. They were removed, and the remaining
-assumptions were rebuilt into the single euro model above.
+that did not reconcile with each other. They were removed. The source mixed
+currencies: per-request AI costs were drafted in USD, while the cost table used
+the same numbers in euros. This model keeps the USD inference estimates and
+converts them once, at the documented ECB rate above. A separate "non-AI COGS
+$1.35" input matched the itemised cost total including inference, so it was
+treated as a duplicate rather than as an additional cost.

@@ -4,9 +4,7 @@
 > into small, trusted daily actions. It covers strategy, personalisation,
 > product economics, evaluation design and safety boundaries.
 
-**Case type:** Independent product concept, developed in connection with Product School coursework
-**Product concept:** Vigo
-**Period:** April–June 2026
+**Case type:** Product strategy and business case (Product School), with a related, independent product exploration (Vigo)
 **Status:** Strategy and concept prototypes. Not launched and not validated with users.
 
 ---
@@ -19,14 +17,16 @@ close that gap. The companion would give personalised guidance and one small
 next step at a time, with clear boundaries where human or professional help is
 needed.
 
-The work has two strands:
+The case brings together two related but distinct workstreams in the same
+problem domain:
 
-- **Strategy (June 2026):** a six-part AI product strategy produced during a
-  Product School AI product strategy programme. It covers the bet, defensibility,
-  economics, the reliability contract, governance and a roadmap. It came with a
-  no-code concept prototype.
-- **Vigo MVP exploration (April–May 2026):** a sharper product definition for a
-  Dutch audience, with an MVP scope, a decision log and a clickable UI prototype.
+- **AI Lifestyle Companion: product strategy and business case**, developed
+  through a Product School AI product strategy programme. It covers the bet,
+  defensibility, economics, the reliability contract, governance and a roadmap,
+  with a no-code concept prototype.
+- **Vigo: independent hands-on product exploration and prototyping.** It
+  includes a product definition for a Dutch audience, an MVP scope, a decision
+  log and a clickable UI prototype.
 
 The main conclusion: the strategy only works if trust, safety boundaries and
 cost-aware model routing are designed in from the start. A strong concept still
@@ -38,11 +38,12 @@ collected.
 I developed this concept independently, as founder and product manager in a
 simulated setting. It is not a client project and not a launched product.
 
-- The **strategy** follows the Product School programme's structure. The
-  content, choices and analysis are my own.
-- The **Vigo exploration** includes a product brief, a strategy decision log and
-  a clickable UI prototype. The UI prototype does not include a working AI
-  conversation; its code remains private.
+- The **AI Lifestyle Companion strategy** follows the Product School
+  programme's structure. The content, choices and analysis are my own.
+- **Vigo** is a separate, independent exploration in the same problem domain:
+  a product brief, a strategy decision log and a clickable UI prototype. The UI
+  prototype does not include a working AI conversation; its code remains
+  private.
 - The **concept prototype** was built with Lovable:
   [ai-lifestyle-companion.lovable.app](https://ai-lifestyle-companion.lovable.app)
 
@@ -130,8 +131,10 @@ Details: [`04-the-contract/`](04-the-contract/) and
 | Later (9–18 months) | Evidence of behaviour-outcome improvement | Measurable improvement across a larger cohort |
 
 **Economics (assumption-based):** proposed tiers are Essential (€12.99), Pro
-(€19.99) and Agent (€34.99) per month. Estimated variable cost is €1.35 per
-active user per month at baseline usage. No margin, revenue or break-even figure
+(€19.99) and Agent (€34.99) per month. Estimated variable product COGS is about
+€1.31 per active user per month at baseline usage, of which AI inference is about
+$0.45 (≈ €0.41 at the ECB reference rate of 9 December 2026). Contribution margin
+and profitability are not modelled, and no margin, revenue or break-even figure
 is claimed. See [`03-the-margin/cost-curve.md`](03-the-margin/cost-curve.md).
 
 All metrics are **targets** for a validation programme. Full roadmap:

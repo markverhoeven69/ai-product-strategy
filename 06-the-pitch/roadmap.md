@@ -1,7 +1,7 @@
 # Roadmap
 
-> **Status:** strategy work from a Product School AI product strategy programme
-> (June 2026). It describes a *proposed* product. Capabilities, controls and
+> **Status:** strategy work from a Product School AI product strategy programme.
+> It describes a *proposed* product. Capabilities, controls and
 > figures are proposals, assumptions or targets unless stated otherwise. None
 > has been implemented at scale or measured.
 
@@ -59,7 +59,7 @@ The moat is not the AI conversation itself; that can be copied. The defensible a
 
 ## The economics
 
-The business combines low-cost AI delivery with a subscription-based revenue model. AI serving costs are estimated at approximately €1.35 per active user per month using an 80/20 small-model-to-frontier-model routing strategy. The proposed pricing scenario has three tiers (€12.99, €19.99 and €34.99 per month). At baseline usage, estimated variable cost is about 10% of the Essential list price. Heavier tiers are not yet modelled, and no margin has been claimed (see `03-the-margin/cost-curve.md`). Long-term expansion opportunities include employer-sponsored wellbeing programs, coaching partnerships, and outcome-based offerings. The business succeeds through retention and engagement rather than customer acquisition alone.
+The business combines low-cost AI delivery with a subscription-based revenue model. AI inference is estimated at about $0.45 (≈ €0.41) per active user per month using an 80/20 small-model-to-frontier-model routing strategy. Total variable product COGS is estimated at about €1.31. The proposed pricing scenario has three tiers (€12.99, €19.99 and €34.99 per month). At baseline usage, estimated variable COGS is about 10% of the Essential list price. Heavier tiers, contribution margin and profitability are not modelled, and no margin has been claimed (see `03-the-margin/cost-curve.md`). Long-term expansion opportunities include employer-sponsored wellbeing programs, coaching partnerships, and outcome-based offerings. The business succeeds through retention and engagement rather than customer acquisition alone.
 
 ## The risks
 

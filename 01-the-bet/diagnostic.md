@@ -1,7 +1,7 @@
 # Three-Axis Vulnerability Diagnostic
 
-> **Status:** strategy work from a Product School AI product strategy programme
-> (June 2026). It describes a *proposed* product. Capabilities, controls and
+> **Status:** strategy work from a Product School AI product strategy programme.
+> It describes a *proposed* product. Capabilities, controls and
 > figures are proposals, assumptions or targets unless stated otherwise. None
 > has been implemented at scale or measured.
 
