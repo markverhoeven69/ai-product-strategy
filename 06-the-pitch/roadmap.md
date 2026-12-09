@@ -14,7 +14,7 @@ Smallest increments that test the core value.
 | Initiative                                           | Metric                                                       | Confidence |
 | ---------------------------------------------------- | ------------------------------------------------------------ | ---------- |
 | Personal Lifestyle Baseline & Weekly Check-ins       | 70% onboarding completion, 50% weekly check-in participation | H          |
-| AI Lifestyle Assessment & Personalized Coaching Plan | 80% assessment completion, NPS > 30                          | H          |
+| AI Lifestyle Assessment & Personalised Coaching Plan | 80% assessment completion, NPS > 30                          | H          |
 
 ---
 
@@ -35,7 +35,7 @@ Moonshots. High uncertainty, high potential.
 
 | Initiative                       | Metric                                                                       | Confidence |
 | -------------------------------- | ---------------------------------------------------------------------------- | ---------- |
-| Behavioral Outcomes Data Network | Demonstrate measurable improvement in lifestyle outcomes across 1,000+ users | L          |
+| Behavioural Outcomes Data Network | Demonstrate measurable improvement in lifestyle outcomes across 1,000+ users | L          |
 
 ---
 
@@ -43,19 +43,19 @@ Moonshots. High uncertainty, high potential.
 
 ## Thesis (1 sentence)
 
-AI Lifestyle Companion becomes the trusted behavior-change platform that helps people achieve measurable wellbeing outcomes through personalized coaching, longitudinal behavioral data, and continuous learning.
+AI Lifestyle Companion becomes the trusted behaviour-change platform that helps people achieve measurable wellbeing outcomes through personalised coaching, longitudinal behavioural data, and continuous learning.
 
 ## The case
 
-Most people know what healthy behaviors look like but struggle to sustain them over time. Existing health, fitness, and wellbeing apps excel at tracking activity and presenting information but fail to create accountability, personalization, and long-term behavior change. AI creates an opportunity to deliver individualized coaching at scale, making high-quality lifestyle guidance accessible to millions of people rather than only those who can afford human coaching.
+Most people know what healthy behaviours look like but struggle to sustain them over time. Existing health, fitness, and wellbeing apps excel at tracking activity and presenting information but fail to create accountability, personalisation, and long-term behaviour change. AI creates an opportunity to deliver individualized coaching at scale, making high-quality lifestyle guidance accessible to millions of people rather than only those who can afford human coaching.
 
 ## Why now
 
-Generative AI has fundamentally changed consumer expectations from static applications to intelligent, always-available guidance. At the same time, users generate more lifestyle data than ever through wearables, health apps, and digital wellbeing tools. The opportunity is not to build another tracker, but to become the layer that converts fragmented health data into sustained behavior change. The next 24 months represent a unique opportunity to establish behavioral outcome data before platform providers such as Apple, Google, and OpenAI consolidate this category.
+Generative AI has fundamentally changed consumer expectations from static applications to intelligent, always-available guidance. At the same time, users generate more lifestyle data than ever through wearables, health apps, and digital wellbeing tools. The opportunity is not to build another tracker, but to become the layer that converts fragmented health data into sustained behaviour change. The next 24 months represent a unique opportunity to establish behavioural outcome data before platform providers such as Apple, Google, and OpenAI consolidate this category.
 
 ## What's defensible
 
-The moat is not the AI conversation itself; that can be copied. The defensible asset is the behavioral outcomes data network. Through continuous coaching, user feedback, habit tracking, and outcome measurement, the platform learns which interventions work for which people under which circumstances. Over time, this creates proprietary behavior-change intelligence that improves coaching effectiveness, increases switching costs, and compounds into a durable competitive advantage.
+The moat is not the AI conversation itself; that can be copied. The defensible asset is the behavioural outcomes data network. Through continuous coaching, user feedback, habit tracking, and outcome measurement, the platform learns which interventions work for which people under which circumstances. Over time, this creates proprietary behaviour-change intelligence that improves coaching effectiveness, increases switching costs, and compounds into a durable competitive advantage.
 
 ## The economics
 
@@ -63,7 +63,7 @@ The business combines low-cost AI delivery with a subscription-based revenue mod
 
 ## The risks
 
-The largest risk is insufficient long-term engagement. Users may not perceive enough value beyond existing health and wellness solutions, resulting in weak retention and limited data accumulation. Platform providers such as Apple, Google, or OpenAI may launch competing experiences. If the product cannot demonstrate measurable behavior change, sustained engagement, and improved wellbeing outcomes, the investment case weakens significantly.
+The largest risk is insufficient long-term engagement. Users may not perceive enough value beyond existing health and wellness solutions, resulting in weak retention and limited data accumulation. Platform providers such as Apple, Google, or OpenAI may launch competing experiences. If the product cannot demonstrate measurable behaviour change, sustained engagement, and improved wellbeing outcomes, the investment case weakens significantly.
 
 ## Trust / failure modes
 
@@ -75,7 +75,7 @@ As adoption grows, governance becomes increasingly important. The platform would
 
 ## Competitive
 
-The company competes with wellness applications, habit trackers, digital coaching platforms, and emerging AI health assistants. Differentiation comes from longitudinal behavioral profiling, personalized coaching, measurable outcome tracking, and a compounding behavioral data flywheel. The strategic objective is to own the behavior-change layer rather than the underlying AI models.
+The company competes with wellness applications, habit trackers, digital coaching platforms, and emerging AI health assistants. Differentiation comes from longitudinal behavioural profiling, personalised coaching, measurable outcome tracking, and a compounding behavioural data flywheel. The strategic objective is to own the behaviour-change layer rather than the underlying AI models.
 
 ## The ask
 
@@ -96,7 +96,7 @@ Success criteria:
 * ≥25% 90-day retention.
 * Demonstrated improvement in user wellbeing outcomes.
 
-If these milestones are achieved, investment will continue toward building the Behavioral Outcomes Data Network, the primary long-term moat of the business.
+If these milestones are achieved, investment will continue toward building the Behavioural Outcomes Data Network, the primary long-term moat of the business.
 
 ---
 
@@ -104,8 +104,8 @@ If these milestones are achieved, investment will continue toward building the B
 
 ## Initial thesis
 
-Build an AI-powered lifestyle companion that helps users improve their health through personalized coaching and recommendations.
+Build an AI-powered lifestyle companion that helps users improve their health through personalised coaching and recommendations.
 
 ## Revised thesis
 
-Build an AI-powered behavior-change platform that continuously learns from user interactions, delivers personalized coaching, validates measurable wellbeing outcomes, and compounds proprietary behavioral intelligence into a sustainable competitive moat.
+Build an AI-powered behaviour-change platform that continuously learns from user interactions, delivers personalised coaching, validates measurable wellbeing outcomes, and compounds proprietary behavioural intelligence into a sustainable competitive moat.

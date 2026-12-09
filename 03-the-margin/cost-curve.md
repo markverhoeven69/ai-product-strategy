@@ -42,7 +42,9 @@ No margin, revenue, break-even or profitability figure is claimed.
 | EUR/USD | **1 EUR = 1.088 USD** | European Central Bank euro foreign exchange reference rate, **9 December 2026** (ECB Data Portal, series `EXR.D.USD.EUR.SP00.A`) |
 
 The rate is used only to convert the USD inference estimate into euros. It is a
-point-in-time reference, not a forecast.
+point-in-time reference, not a forecast: this is an **illustrative model dated
+9 December 2026**, and the euro figures move with the exchange rate. Model prices
+are likewise assumptions for that date, not quoted provider prices.
 
 ## 3. Derived cost per active user per month
 
