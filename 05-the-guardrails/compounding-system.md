@@ -1,14 +1,19 @@
 # Compounding System Design
 
+> **Status:** strategy work from a Product School AI product strategy programme.
+> It describes a *proposed* product. Capabilities, controls and
+> figures are proposals, assumptions or targets unless stated otherwise. None
+> has been implemented at scale or measured.
+
 ## 1. Feedback Loops
 
-| Loop                  | Input                                                                                    | Output                                                                   | Compounds? | Status |
+| Loop                  | Input                                                                                    | Output                                                                   | Compounds? | Design assessment |
 | --------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------- | ------ |
-| Recursive Learning    | User feedback on recommendations, completed goals, rejected suggestions, daily check-ins | Improved recommendation prompts and personalized coaching strategies     | Y          | Active |
-| Cross-Domain Transfer | Behavioral insights from exercise, nutrition, sleep and stress coaching domains          | Reusable intervention patterns applied across multiple lifestyle domains | Y          | Active |
-| Network Intelligence  | Aggregated and anonymized user behavior data across the platform                         | Population-level insights that improve recommendations for future users  | Y          | Broken |
+| Recursive Learning    | User feedback on recommendations, completed goals, rejected suggestions, daily check-ins | Improved recommendation prompts and personalised coaching strategies     | Y          | Designed |
+| Cross-Domain Transfer | Behavioural insights from exercise, nutrition, sleep and stress coaching domains          | Reusable intervention patterns applied across multiple lifestyle domains | Y          | Designed |
+| Network Intelligence  | Aggregated and anonymized user behaviour data across the platform                         | Population-level insights that improve recommendations for future users  | Y          | Gap |
 
-## 2. Live Diagnostic
+## 2. Loop Diagnostic
 
 ### Loops identified
 
@@ -16,37 +21,37 @@ Loops mapped: 3
 
 Loops that actually compound: 2
 
-Active / Broken / Missing: 2 / 1 / 0
+Designed / Gap / Missing: 2 / 1 / 0
 
 System Health: Mixed
 
-### Freeze Test
+### Model-freeze test
 
-If the underlying foundation model remained unchanged for three months, the Lifestyle Companion would still improve because user feedback, behavioral outcomes, and coaching effectiveness data continue to generate proprietary insights that improve future recommendations. The long-term moat is not the LLM itself, but the behavioral intelligence built from user interactions.
+If the underlying foundation model remained unchanged for three months, the Lifestyle Companion would still improve because user feedback, behavioural outcomes, and coaching effectiveness data continue to generate proprietary insights that improve future recommendations. The long-term moat is not the LLM itself, but the behavioural intelligence built from user interactions.
 
 ## 3. Broken Loop
 
-### Identified by Partner
+### Gap identified in peer review
 
-Network Intelligence is not fully operational because successful and unsuccessful intervention outcomes are not yet systematically aggregated across the entire user base.
+Network Intelligence would not compound, because successful and unsuccessful intervention outcomes would not be systematically aggregated across the entire user base.
 
 ### Fix Plan
 
-Implement a centralized behavioral insights pipeline that captures intervention outcomes, identifies high-performing coaching strategies, and feeds these learnings into the recommendation engine on a monthly basis.
+Implement a centralized behavioural insights pipeline that captures intervention outcomes, identifies high-performing coaching strategies, and feeds these learnings into the recommendation engine on a monthly basis.
 
 ## 4. Context Connectivity
 
 ### How does knowledge flow across teams and domains?
 
-User goals → Coaching Agent → Progress Tracking → Recommendation Engine → Personalized Interventions
+User goals → Coaching Agent → Progress Tracking → Recommendation Engine → Personalised Interventions
 
-User feedback → Analytics Layer → Product Team → Prompt Optimization → Coaching Agent
+User feedback → Analytics Layer → Product Team → Prompt Optimisation → Coaching Agent
 
-Behavioral science research → Content Library → Recommendation Engine → User Coaching
+Behavioural science research → Content Library → Recommendation Engine → User Coaching
 
 ### Where does it silo?
 
-Individual coaching conversations generate valuable behavioral insights, but these insights are not yet automatically transferred into product improvement workflows.
+Individual coaching conversations generate valuable behavioural insights, but these insights are not yet automatically transferred into product improvement workflows.
 
 Support feedback and user objections are reviewed manually and are not consistently incorporated into coaching strategy updates.
 
@@ -60,12 +65,12 @@ Support feedback and user objections are reviewed manually and are not consisten
 
 This policy governs all AI-powered coaching features within the AI Lifestyle Companion platform, including:
 
-* Personalized lifestyle recommendations
-* Habit coaching and behavior change support
+* Personalised lifestyle recommendations
+* Habit coaching and behaviour change support
 * Goal tracking and progress monitoring
 * Motivational messaging
 * Nutrition, exercise, sleep, and stress-management guidance
-* Behavioral insights and progress summaries
+* Behavioural insights and progress summaries
 
 ### Excluded
 
@@ -81,17 +86,17 @@ The system does not provide:
 
 ## Autonomy Boundaries
 
-### Decision 1: Personalized Lifestyle Recommendations
+### Decision 1: Personalised Lifestyle Recommendations
 
 **Level:** Auto
 
-The AI may autonomously generate lifestyle recommendations based on user goals, preferences, historical behavior, and progress data.
+The AI may autonomously generate lifestyle recommendations based on user goals, preferences, historical behaviour, and progress data.
 
 ### Decision 2: Coaching Plan Adjustments
 
 **Level:** Auto
 
-The AI may autonomously adapt coaching strategies, motivational techniques, and habit-building recommendations based on user feedback and behavioral patterns.
+The AI may autonomously adapt coaching strategies, motivational techniques, and habit-building recommendations based on user feedback and behavioural patterns.
 
 ### Decision 3: Health Risk Assessment
 
@@ -108,7 +113,9 @@ The system must immediately escalate when:
 3. A user expresses self-harm or suicidal intent.
 4. A user shows signs of an eating disorder.
 5. Severe mental health concerns are detected.
-6. The model confidence falls below established safety thresholds.
+6. A safety classifier or rule flags content that could indicate a medical condition, including combinations of symptoms.
+
+These triggers operate **independently of the model's confidence score**: a high confidence score never suppresses an escalation. A Low confidence level additionally routes a response to human review, as defined in the [reliability contract](../04-the-contract/golden-dataset.md).
 7. A user explicitly requests professional medical assistance.
 
 ## Audit Cadence
@@ -147,12 +154,12 @@ The system must immediately escalate when:
 
 ### Risk Classification
 
-**EU AI Act Risk Tier:** Limited Risk
+**EU AI Act risk tier (working assumption):** Limited risk. This is not a legal assessment. The classification could change if the product moves towards health or mental-health claims.
 
-### Controls in Place
+### Proposed controls
 
 * Explicit user consent
-* Data minimization principles
+* Data minimisation principles
 * AI transparency disclosures
 * Human escalation pathways
 * No automated medical decision-making
@@ -183,7 +190,7 @@ The system must immediately escalate when:
 **Can**
 
 * Track progress toward goals
-* Identify behavioral patterns
+* Identify behavioural patterns
 * Generate progress summaries
 
 **Cannot**
@@ -210,25 +217,26 @@ The system must immediately escalate when:
 
 ---
 
-## Shadow AI Audit
+## Shadow AI Audit (hypotheses)
 
-### Workarounds Discovered
+The workarounds below are **hypotheses** from desk reasoning. No completed user interviews are documented for this case. Earlier "User Interview" labels were replaced pending confirmation, and spend estimates were removed as unsupported.
 
-| Workaround                                                           | Signal Source  | Signal Type    | Frequency | Spend ($/month) | Decision |
-| -------------------------------------------------------------------- | -------------- | -------------- | --------- | --------------- | -------- |
-| Users ask ChatGPT for personalized meal plans and exercise schedules | User Interview | Capability Gap | High      | $20             | Build    |
-| Users use ChatGPT as a daily accountability coach                    | Forum/Reddit   | Workflow Gap   | High      | $20             | Build    |
-| Users track nutrition in MyFitnessPal                                | User Interview | Workflow Gap   | High      | $15             | Partner  |
-| Users rely on Fitbit/Garmin insights for health tracking             | API Pattern    | Capability Gap | Medium    | $10             | Partner  |
-| Users maintain habits in Notes or external habit trackers            | Forum/Reddit   | Workflow Gap   | Medium    | $5              | Build    |
+### Hypothesised workarounds
+
+| Hypothesised workaround                                              | Assumed signal          | Signal type    | Assumed frequency | Decision |
+| -------------------------------------------------------------------- | ----------------------- | -------------- | ----------------- | -------- |
+| Users ask ChatGPT for personalised meal plans and exercise schedules | Hypothesis (unverified) | Capability gap | High              | Build    |
+| Users use ChatGPT as a daily accountability coach                    | Online forums (unverified) | Workflow gap | High            | Build    |
+| Users track nutrition in MyFitnessPal                                | Hypothesis (unverified) | Workflow gap   | High              | Partner  |
+| Users rely on Fitbit/Garmin insights for health tracking             | API pattern             | Capability gap | Medium            | Partner  |
+| Users maintain habits in Notes or external habit trackers            | Online forums (unverified) | Workflow gap | Medium          | Build    |
 
 ### Pattern Assessment
 
 * Workarounds Found: 5
 * Build Candidates: 3
 * Partner Candidates: 2
-* Adjacent Spend: $70/month
-* Dominant Signal: Personalized coaching and accountability
+* Dominant Signal: Personalised coaching and accountability
 
 ### Action Plan
 
@@ -236,7 +244,7 @@ The system must immediately escalate when:
 
 * AI-powered accountability coaching
 * Adaptive habit-building workflows
-* Personalized lifestyle recommendations
+* Personalised lifestyle recommendations
 * Progress-based coaching adjustments
 
 #### Partner
@@ -252,10 +260,8 @@ The system must immediately escalate when:
 
 ## Roadmap Brief
 
-The Shadow AI Audit reveals that users are already building their own lifestyle coaching ecosystem using ChatGPT, MyFitnessPal, Fitbit, Garmin, and habit-tracking tools.
+The Shadow AI Audit suggests (as a hypothesis to test) that users are already building their own lifestyle coaching ecosystem using ChatGPT, MyFitnessPal, Fitbit, Garmin, and habit-tracking tools.
 
-The dominant signal is not nutrition tracking or wearable data, but personalized coaching and accountability. Users repeatedly turn to external AI tools for motivation, goal setting, behavioral guidance, and habit formation.
+The dominant signal is not nutrition tracking or wearable data, but personalised coaching and accountability. Users repeatedly turn to external AI tools for motivation, goal setting, behavioural guidance, and habit formation.
 
-The product roadmap should prioritize native AI coaching, adaptive habit-building workflows, and personalized recommendations while partnering with established tracking platforms rather than rebuilding them. Integrations with MyFitnessPal and wearable ecosystems can accelerate adoption, while proprietary behavioral intelligence becomes the long-term competitive advantage.
-
-Estimated adjacent spend is approximately $70 per user per month, representing a significant opportunity to consolidate fragmented user workflows into a single trusted experience.
+The product roadmap should prioritise native AI coaching, adaptive habit-building workflows, and personalised recommendations while partnering with established tracking platforms rather than rebuilding them. Integrations with MyFitnessPal and wearable ecosystems can accelerate adoption, while proprietary behavioural intelligence becomes the long-term competitive advantage.
