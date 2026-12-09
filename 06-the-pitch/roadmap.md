@@ -1,8 +1,15 @@
 # Roadmap
 
+> **Status:** strategy work from a Product School AI product strategy programme
+> (June 2026). It describes a *proposed* product. Capabilities, controls and
+> figures are proposals, assumptions or targets unless stated otherwise. None
+> has been implemented at scale or measured.
+
+All metrics below are **targets** for a validation programme, not results.
+
 ## Horizon 1 — Now (0-3 months)
 
-Quick wins. Ship with existing capabilities.
+Smallest increments that test the core value.
 
 | Initiative                                           | Metric                                                       | Confidence |
 | ---------------------------------------------------- | ------------------------------------------------------------ | ---------- |
@@ -52,7 +59,7 @@ The moat is not the AI conversation itself; that can be copied. The defensible a
 
 ## The economics
 
-The business combines low-cost AI delivery with a subscription-based revenue model. AI serving costs are estimated at approximately €1.35 per active user per month using an 80/20 small-model-to-frontier-model routing strategy. The initial premium offering is priced at €9.99 per month, creating attractive gross margins that improve as retention increases. Long-term expansion opportunities include employer-sponsored wellbeing programs, coaching partnerships, and outcome-based offerings. The business succeeds through retention and engagement rather than customer acquisition alone.
+The business combines low-cost AI delivery with a subscription-based revenue model. AI serving costs are estimated at approximately €1.35 per active user per month using an 80/20 small-model-to-frontier-model routing strategy. The proposed pricing scenario has three tiers (€12.99, €19.99 and €34.99 per month). At baseline usage, estimated variable cost is about 10% of the Essential list price. Heavier tiers are not yet modelled, and no margin has been claimed (see `03-the-margin/cost-curve.md`). Long-term expansion opportunities include employer-sponsored wellbeing programs, coaching partnerships, and outcome-based offerings. The business succeeds through retention and engagement rather than customer acquisition alone.
 
 ## The risks
 
@@ -64,7 +71,7 @@ The system provides coaching, not diagnosis, treatment, or clinical decision-mak
 
 ## Scale / governance
 
-As adoption grows, governance becomes increasingly important. The platform follows privacy-by-design principles, GDPR compliance, EU AI Act readiness, human oversight for high-risk situations, monthly safety reviews, quarterly model evaluations, and strict autonomy boundaries. Model portability through an abstraction layer reduces vendor dependency and supports long-term platform resilience.
+As adoption grows, governance becomes increasingly important. The platform would follow privacy-by-design principles, GDPR compliance, EU AI Act readiness, human oversight for high-risk situations, monthly safety reviews, quarterly model evaluations, and strict autonomy boundaries. Model portability through an abstraction layer reduces vendor dependency and supports long-term platform resilience.
 
 ## Competitive
 
@@ -93,12 +100,12 @@ If these milestones are achieved, investment will continue toward building the B
 
 ---
 
-# M1 Baseline vs. Now
+# How the thesis evolved
 
-## M1 baseline
+## Initial thesis
 
 Build an AI-powered lifestyle companion that helps users improve their health through personalized coaching and recommendations.
 
-## Now
+## Revised thesis
 
 Build an AI-powered behavior-change platform that continuously learns from user interactions, delivers personalized coaching, validates measurable wellbeing outcomes, and compounds proprietary behavioral intelligence into a sustainable competitive moat.

@@ -1,127 +1,178 @@
 # AI Lifestyle Companion
 
-> Busy professionals want an AI-powered lifestyle companion that helps them improve their physical, mental, and emotional wellbeing through personalized daily guidance, because existing health apps provide data but not actionable support.
+> A greenfield AI product concept: turning lifestyle data and good intentions
+> into small, trusted daily actions. It covers strategy, personalisation,
+> product economics, evaluation design and safety boundaries.
+
+**Case type:** Independent product concept, developed in connection with Product School coursework
+**Product concept:** Vigo
+**Period:** April–June 2026
+**Status:** Strategy and concept prototypes. Not launched and not validated with users.
 
 ---
 
-## Strategy at a Glance
+## 1. Executive summary
 
-| Component          | Module | Status | Key Artifact         |
-| ------------------ | ------ | ------ | -------------------- |
-| **The Bet**        | M1     | [x]    | `01-the-bet/`        |
-| **The Moat**       | M2     | [x]    | `02-the-moat/`       |
-| **The Margin**     | M3     | [x]    | `03-the-margin/`     |
-| **The Contract**   | M4     | [x]    | `04-the-contract/`   |
-| **The Guardrails** | M5     | [x]    | `05-the-guardrails/` |
-| **The Pitch**      | M6     | [x]    | `06-the-pitch/`      |
+Health and wellbeing apps collect a lot of data but rarely turn it into
+sustained behaviour change. This case explores whether an AI companion can
+close that gap. The companion would give personalised guidance and one small
+next step at a time, with clear boundaries where human or professional help is
+needed.
+
+The work has two strands:
+
+- **Strategy (June 2026):** a six-part AI product strategy produced during a
+  Product School AI product strategy programme. It covers the bet, defensibility,
+  economics, the reliability contract, governance and a roadmap. It came with a
+  no-code concept prototype.
+- **Vigo MVP exploration (April–May 2026):** a sharper product definition for a
+  Dutch audience, with an MVP scope, a decision log and a clickable UI prototype.
+
+The main conclusion: the strategy only works if trust, safety boundaries and
+cost-aware model routing are designed in from the start. A strong concept still
+has to earn the right to scale through user evidence, which has not yet been
+collected.
+
+## 2. Context and my role
+
+I developed this concept independently, as founder and product manager in a
+simulated setting. It is not a client project and not a launched product.
+
+- The **strategy** follows the Product School programme's structure. The
+  content, choices and analysis are my own.
+- The **Vigo exploration** includes a product brief, a strategy decision log and
+  a clickable UI prototype. The UI prototype does not include a working AI
+  conversation; its code remains private.
+- The **concept prototype** was built with Lovable:
+  [ai-lifestyle-companion.lovable.app](https://ai-lifestyle-companion.lovable.app)
+
+## 3. Business problem and desired outcomes
+
+**Problem:** existing apps track activity and present information. They rarely
+create accountability, personalisation and lasting habit change. People with
+several overlapping issues (stress, poor sleep, low energy, unhealthy habits)
+are poorly served by single-purpose trackers.
+
+**Desired outcomes, if pursued:**
+
+- users take and sustain small, realistic actions;
+- users trust the guidance and understand its limits;
+- people who need professional help are guided towards it;
+- unit economics remain viable as usage grows.
+
+## 4. Users and stakeholders
+
+| Group | Need or interest |
+|---|---|
+| **Vigo target users** | Dutch adults with interconnected lifestyle issues, often after earlier failed attempts, who are not in acute crisis |
+| **Strategy target users** | Busy professionals who want personalised daily guidance, not more dashboards |
+| **Coaches and healthcare professionals** | Clear escalation and handover; no AI overreach into diagnosis or treatment |
+| **Potential partners** (employers, wellbeing providers) | Measurable wellbeing outcomes, privacy and trust |
+
+## 5. Strategic options and trade-offs
+
+| Choice | Option chosen | Trade-off |
+|---|---|---|
+| Value proposition | Behaviour-change companion, not another tracker | Harder to prove; requires outcome evidence |
+| Defensibility | Longitudinal behaviour-outcome data and a coach and provider ecosystem | Slow to build; platform players (OpenAI, Apple, Google) could move faster |
+| Conversation engine (Vigo) | Recommended, not yet implemented: a real language model from the first pilot, with a hard safety layer | More safety work up front, but trust is built on the real experience |
+| Model routing | About 80% small model, 20% frontier model | Quality risk for complex conversations; must be evaluated |
+| Pricing | Tiered subscription; costly agentic features only in higher tiers | Simpler for users; heavy use must be capped or metered |
+
+The full vulnerability assessment is in [`01-the-bet/`](01-the-bet/) and
+[`02-the-moat/`](02-the-moat/).
+
+## 6. Product recommendation
+
+**Vigo MVP scope: three capabilities, nothing more**
+
+1. **Emotional recognition:** respond to how the user actually feels, not to the
+   closest category.
+2. **A simple personal plan:** one small, actionable next step per session.
+3. **Warm handover:** calm escalation to professional help when needed.
+
+**Product principles:** trust before data · reduce shame before increasing
+motivation · guide, not therapist · hope over pressure.
+
+## 7. Data & AI considerations
+
+- **Personalisation** builds on goals, habits, preferences and progress. The
+  value comes from continuity, not from a single conversation.
+- **Cost-aware routing:** simple tasks go to a small model and complex coaching
+  to a frontier model.
+- **Evaluation design:** a 10-case golden dataset covering safety, realism,
+  contradictions and continuity. Accuracy, hallucination, latency and drift each
+  have design targets and defined consequences when a threshold trips.
+- **Confidence experience:** the product shows uncertainty and missing
+  information instead of hiding them.
+
+Details: [`04-the-contract/`](04-the-contract/) and
+[`05-the-guardrails/`](05-the-guardrails/).
+
+## 8. Governance and risks
+
+- **Autonomy boundaries:** the AI may coach and suggest. It never diagnoses,
+  prescribes or gives medication advice.
+- **Escalation triggers:** self-harm indicators, eating-disorder signals, severe
+  mental-health concerns, and medical or medication requests.
+- **Key risks:** emotional over-reliance on an AI companion, false confidence,
+  unsafe health guidance, wellness-to-medical regulatory classification, and
+  platform encroachment.
+- **Regulation:** GDPR and the EU AI Act. The risk classification is a working
+  assumption, not a legal assessment.
+
+## 9. Roadmap and success metrics
+
+| Horizon | Focus | Example target |
+|---|---|---|
+| Now (0–3 months) | Lifestyle baseline, weekly check-ins, a personal plan | ≥70% onboarding completion |
+| Next (3–9 months) | Retention experiments, optional health-data integrations | ≥25% retention after 90 days |
+| Later (9–18 months) | Evidence of behaviour-outcome improvement | Measurable improvement across a larger cohort |
+
+**Economics (assumption-based):** proposed tiers are Essential (€12.99), Pro
+(€19.99) and Agent (€34.99) per month. Estimated variable cost is €1.35 per
+active user per month at baseline usage. No margin, revenue or break-even figure
+is claimed. See [`03-the-margin/cost-curve.md`](03-the-margin/cost-curve.md).
+
+All metrics are **targets** for a validation programme. Full roadmap:
+[`06-the-pitch/`](06-the-pitch/).
+
+## 10. Evidence and validation status
+
+| Element | Status |
+|---|---|
+| Strategy (bet, moat, margin, contract, guardrails, pitch) | **Designed** |
+| Vigo product definition and MVP scope | **Designed** |
+| Concept prototype (Lovable) | **Built**, not tested with users |
+| Vigo UI prototype | **Built**, without a working AI conversation; private |
+| Economics model | **Assumption-based** |
+| Golden dataset and reliability targets | **Designed**, not run |
+| User interviews and user testing | **Not claimed** |
+| Willingness to pay, retention, wellbeing outcomes | **Not validated** |
+| Regulatory classification | **Working assumption** |
+
+## 11. Key learnings and next steps
+
+**Learnings**
+
+- In wellbeing, trust and safety are the product, not a compliance layer.
+- Platform encroachment is the biggest strategic risk. Defensibility has to come
+  from outcomes, data and ecosystem, not from the AI conversation itself.
+- Model routing is both an experience decision and an economic decision.
+- Explicit kill criteria give a clear basis for stopping, not only for
+  continuing.
+
+**Next steps, if pursued**
+
+1. Test the concept prototype with target users against the kill criteria.
+2. Run the golden dataset against a real conversation engine.
+3. Validate willingness to pay for each tier and measure real usage per tier.
 
 ---
 
-## The Bet (M1)
+**Repository contents:** [`01-the-bet`](01-the-bet/) ·
+[`02-the-moat`](02-the-moat/) · [`03-the-margin`](03-the-margin/) ·
+[`04-the-contract`](04-the-contract/) · [`05-the-guardrails`](05-the-guardrails/) ·
+[`06-the-pitch`](06-the-pitch/)
 
-**What we're building, for whom, why now.**
-
-* **Product:** AI Lifestyle Companion
-* **AI Value Archetype:** Copilot
-* **Vulnerability Scores:** Moat 3/5 · Data 4/5 · Platform 2/5
-* **Top Risk:** The largest vulnerability is platform encroachment. Major ecosystem players already own health data, wearable integrations, and user attention. If Apple, Google, or OpenAI launch a deeply integrated AI Lifestyle Companion, they could replicate many core features quickly.
-* **Confidence:** M
-* **Prototype:** https://ai-lifestyle-companion.lovable.app
-* **Kill Criteria:** We will stop pursuing this concept if user testing shows that:
-
-  * Users do not perceive sufficient value beyond existing health and fitness apps.
-  * Users are unwilling to share lifestyle and wellbeing data with an AI companion.
-  * Engagement drops below 25% weekly active usage after 90 days.
-  * Personalized recommendations fail to improve measurable wellbeing outcomes.
-
-→ Details: [`01-the-bet/`](01-the-bet/)
-
----
-
-## The Moat (M2)
-
-**Why this won't get copied in 6 months.**
-
-* **Data Flywheel Score:** 4/5
-* **Weakest Loop:** Social and community effects remain weak during early adoption.
-* **Top Encroachment Threat:** OpenAI
-* **Encroachment Defense:** Build a coach-and-provider ecosystem where aggregated outcomes improve intervention quality across users, coaches, and healthcare partners. Focus on behavioral change data and long-term habit outcomes rather than generic AI conversations.
-* **Vendor Portability:** Partial
-
-→ Details: [`02-the-moat/`](02-the-moat/)
-
----
-
-## The Margin (M3)
-
-**Will this make money or bleed it?**
-
-* **Gross Margin (current):** 70%
-* **Gross Margin (AI-adjusted):** 82%
-* **Pricing Model:** Freemium + Premium Subscription
-* **Pricing Today → Tomorrow:** €9.99/month → Outcome-based premium plans and employer-sponsored subscriptions
-* **Total AI COGS / unit:** ~€1.50–€2.00 per monthly active user
-* **Cascading Strategy:** Triage: GPT-4.1 Mini / Claude Haiku equivalent; frontier: GPT-4o / Claude Sonnet equivalent; ratio 80% Small Model / 20% Frontier Model
-* **Net Margin Shift:** Revenue increase: +100% through higher retention and premium coaching services
-* **Break-even at:** ~5,000 paying subscribers
-
-→ Details: [`03-the-margin/`](03-the-margin/)
-
----
-
-## The Contract (M4)
-
-**Why users will trust a probabilistic system.**
-
-* **Reliability Target:** ≥85%
-* **Golden Dataset:** Evidence-based lifestyle recommendations validated against nutrition, exercise, sleep, and behavioral health guidelines.
-* **Confidence UX:** Display recommendation confidence levels, explain rationale, and clearly distinguish guidance from medical advice.
-* **HITL Architecture:** Human Review Trigger for mental health risks, self-harm indicators, eating disorder signals, or persistent wellbeing decline.
-* **Failure Mode Coverage:** Misinterpretation of user context, overconfidence in recommendations, and unsafe health guidance monitored through continuous evaluation.
-
-→ Details: [`04-the-contract/`](04-the-contract/)
-
----
-
-## The Guardrails (M5)
-
-**What breaks when this scales — and what compounds.**
-
-* **Compounding System:** Personalized behavioral models improve as users complete activities, provide feedback, and achieve outcomes.
-* **Governance Posture:** Human-supervised AI with transparent decision-making and privacy-by-design principles.
-* **Autonomy Boundaries:** AI recommends and coaches but never diagnoses, prescribes, or overrides healthcare professionals.
-* **Escalation Triggers:** Mental health concerns, signs of burnout, high-risk behaviors, or repeated negative wellbeing trends.
-* **Audit Cadence:** Quarterly model review and monthly safety monitoring.
-* **Shadow AI Audit (user-side):** Monitor user reliance patterns and identify over-dependence on AI-generated guidance.
-* **Agent Boundaries:** Coaching Agent provides motivation, planning, reflection, and accountability only.
-* **Regulatory Exposure:** Medium — GDPR, AI Act compliance, and potential wellness-to-medical classification risks.
-
-→ Details: [`05-the-guardrails/`](05-the-guardrails/)
-
----
-
-## The Pitch (M6)
-
-**How you get this funded, shipped, and adopted.**
-
-* **Horizon 1 (Now):** Launch a consumer AI lifestyle coach focused on daily wellbeing, habit formation, and engagement.
-
-* **Horizon 2 (Next):** Integrate wearables, health platforms, and professional coaching services to create a personalized wellbeing ecosystem.
-
-* **Horizon 3 (Bet):** Become the trusted AI wellbeing layer connecting individuals, employers, coaches, and healthcare providers around preventative health outcomes.
-
-* **Board Narrative:**
-  **The case:** The wellbeing market is saturated with trackers and dashboards but underserved in personalized action and accountability. AI enables scalable, individualized coaching that was previously only available through expensive human services. The company can own the behavioral layer between health data and meaningful lifestyle change.
-
-* **Ask:**
-
-  * Funding for product development and AI infrastructure.
-  * Investment in user acquisition and retention experiments.
-  * Strategic partnerships with coaches, employers, and wellbeing providers.
-  * 18-month runway to validate engagement, retention, and health outcome improvements.
-
-* **Key Strategic Change:** Shift from a health-tracking application to an AI-powered behavior change platform that creates measurable wellbeing outcomes through continuous coaching and personalization.
-
-→ Details: [`06-the-pitch/`](06-the-pitch/)
-
----
+Part of the [portfolio of Mark Verhoeven](https://github.com/markverhoeven69).

@@ -1,88 +1,64 @@
-# Cost Curve & Pricing Strategy
+# Cost Curve & Pricing Model
 
-## Cost Model
+> **Status: assumption-based model.** Every figure on this page is a planning
+> assumption or a derived estimate. None is an observed cost, price, margin or
+> revenue. The product has not been launched.
 
-| Cost Category | Per-User/Month | Notes |
-|--------------|----------------|-------|
-| Inference (primary model) | €0.25 | Daily coaching conversations, habit recommendations |
-| Inference (cascading/triage) | €0.20 | Small model handles ~80% of requests |
-| Infrastructure | €0.50 | Hosting, API gateway, monitoring |
-| Data/storage | €0.20 | User profiles, history, embeddings |
-| Human-in-the-loop | €0.20 | Occasional review of edge cases and safety checks |
-| **Total COGS** | €1.35 | Blended monthly operating cost per active user |
+## 1. Unit-cost assumptions (per active user per month)
 
-**Assumption:** 150 AI interactions per active user per month, with 80% routed to a low-cost model and 20% routed to a frontier model.
+| Assumption | Value | Basis |
+|---|---|---|
+| AI requests per active user | 150 | About 3–5 interactions per day |
+| Share routed to a small model | 80% | Reminders, goal tracking, summaries, FAQ |
+| Share routed to a frontier model | 20% | Personalised plans, multi-step coaching, emotional-support conversations |
+| Cost per small-model request | €0.002 | Planning estimate |
+| Cost per frontier-model request | €0.007 | Planning estimate |
 
----
+The per-request estimates were first drafted in US dollars. They are carried
+over here at the same nominal value as euro planning estimates and need
+re-pricing against current provider rates before any decision.
 
-### Input Margin Calculator
+## 2. Derived cost per active user per month
 
-| Input                          | Waarde     | Toelichting                          |
-| ------------------------------ | ---------- | ------------------------------------ |
-| Avg AI Requests / User / Month | 150    | 3-5 interacties per dag              |
-| Blended Cost per Request       | $0.003 | 80% mini-model, 20% frontier-model   |
-| Revenue per User / Month       | $19.99 | Premium AI coaching subscription     |
-| Non-AI COGS / User / Month     | $1.35  | Hosting, support, analytics, storage |
+| Cost line | Calculation | € / user / month |
+|---|---|---|
+| Small-model inference | 150 × 80% × €0.002 | 0.24 |
+| Frontier-model inference | 150 × 20% × €0.007 | 0.21 |
+| **Inference subtotal** | blended €0.003 per request | **0.45** |
+| Infrastructure | hosting, API gateway, monitoring | 0.50 |
+| Data and storage | profiles, history, embeddings | 0.20 |
+| Human review | occasional edge-case and safety review | 0.20 |
+| **Total variable cost (baseline)** | | **1.35** |
 
----
+## 3. Cascading strategy
 
-## Cost Curve
+Use the least expensive model that is reliable enough for each task.
 
-## Build Your Cost Curve
-
-| Feature                                                   | Complexity | Model Tier | Cost/Request | Volume % | Weighted   |
-| --------------------------------------------------------- | ---------- | ---------- | ------------ | -------- | ---------- |
-| Habit reminders, goal tracking, summaries                 | Simple     | Small      | $0.002       | 80%      | $0.0016    |
-| Lifestyle plans, emotional support, long-context coaching | Complex    | Frontier   | $0.007       | 20%      | $0.0014    |
-| **Blended Cost**                                          |            |            |              | **100%** | **$0.003** |
-
----
-
-## Cascading Strategy
-
-**Triage model:** 
-GPT-4.1 Mini / Claude Haiku equivalent
-
-**Frontier model:**
-GPT-4o / Claude Sonnet equivalent
-
-**Routing rule:**
-
-→ Small model
+**Small model** (e.g. a GPT-4.1 mini or Claude Haiku class model)
 
 * Habit reminders
 * Goal tracking
 * FAQ questions
 * Progress summaries
-  
-→ Frontier model
 
-* Personalized lifestyle plans
+**Frontier model** (e.g. a GPT-4o or Claude Sonnet class model)
+
+* Personalised lifestyle plans
 * Multi-step coaching
-* Emotional support conversations
-* Health information synthesis and long-context reasoning
+* Emotional-support conversations
+* Health-information synthesis and long-context reasoning
 
-**Expected cascade ratio:**
-* 80% Small
-* 20% Frontier
+The 80/20 split is a design target. It has not been measured.
 
-Most traffic should hit the cheap model while only complex requests go to the expensive layer.
+## 4. Bundling strategy
 
----
+### Core value — included in every tier
 
-## Bundling Strategy (Leaders, Fillers & Killers)
-
-### Leader
-Features users primarily come for:
-
-* AI Lifestyle Coach
-* Personalized daily recommendations
+* AI lifestyle coach
+* Personalised daily recommendations
 * Goal-based action plans
 
-These are the core value drivers and justify subscription pricing.
-
-### Fillers
-Low-cost features that increase perceived value:
+### Low-cost features that add perceived value
 
 * Daily summaries
 * Motivational messages
@@ -90,169 +66,60 @@ Low-cost features that increase perceived value:
 * Sleep insights
 * Progress reports
 
-These cost little but improve retention and ARPU.
-
-### Killers
-Keep as premium add-ons:
+### High-cost features — premium only
 
 * Deep agentic health planning
 * Long-form report generation
 * Continuous monitoring workflows
 * Image-based nutrition analysis
-* Personalized nutrition planning
-* Integration with wearables and automated coaching loops
+* Personalised nutrition planning
+* Wearable integrations and automated coaching loops
 
-These create disproportionate inference costs and should not be bundled into the base plan.
+**Working rule:** bundle a feature into the base tier only if most users are
+expected to use it. Expected usage of the high-cost features was estimated at
+15–25% of users, so they belong in higher tiers rather than the base plan.
 
-Killer usage estimate: 15–25%
-Decision: Sell as premium add-on
+## 5. Proposed pricing scenario
 
-### 70% Rule
-Bundle if >70% of users use it:
+| Tier | Proposed list price | Adds |
+|---|---|---|
+| **Essential** | €12.99 / month | AI lifestyle coach, daily guidance and check-ins, goal tracking, weekly summaries, habit and progress insights |
+| **Pro** | €19.99 / month | Extended coaching conversations, personalised action plans, predictive insights, priority access to frontier models |
+| **Agent** | €34.99 / month | Deep analysis workflows, personalised nutrition planning, wearable integrations, continuous monitoring and follow-up |
 
-#### Bundle
-* Daily coach chat
-* Progress summaries
-* Goal tracking
-* Recommendations
+Agent-tier workflows carry the highest and least predictable cost. They should
+be capped or metered; a per-unit price has not been set.
 
-#### Premium Add-on
-* Advanced health reports
-* Wearable integrations
-* AI health agent
-* Deep analysis workflows
+**Pricing principle:** users pay for coaching value, not for prompts or tokens.
+Subscription tiers keep revenue predictable, while expensive AI workflows sit
+in the tiers that pay for them.
 
----
+## 6. Variable cost as a share of list price
 
-## Pricing Model
+| Tier | Baseline cost (€1.35) | Provider prices +50% (€1.58) | Inference cost ×3 (€2.25) |
+|---|---|---|---|
+| Essential — €12.99 | 10% | 12% | 17% |
+| Pro — €19.99 | 7% | 8% | 11% |
+| Agent — €34.99 | 4%* | 4.5%* | 6%* |
 
-### Current pricing
-€9.99/month premium subscription
+\* Lower bound only. The model applies the same usage to every tier. Pro and
+Agent users are expected to use more frontier-model and agentic workflows,
+which have not been modelled.
 
-### Proposed AI Pricing
+**Not included:** VAT, payment or app-store fees, customer support, user
+acquisition and fixed team costs. These shares are therefore **not gross
+margins**, and no margin, revenue or break-even figure is claimed.
 
-#### Essential — €12.99/month
+## 7. What must be validated before this model is used for a decision
 
-Includes:
+1. Real usage per tier, especially frontier-model and agentic workflows.
+2. Current provider prices and the routing split that is actually achieved.
+3. The cost and frequency of human safety review.
+4. Willingness to pay for each tier.
+5. Retention per tier, which determines lifetime value.
 
-* AI lifestyle coach
-* Daily guidance and check-ins
-* Goal tracking
-* Weekly summaries
-* Habit and progress insights
+## Reconciliation note
 
-Target user:
-Users seeking ongoing lifestyle support and accountability.
-
-#### AI Coach Pro — €19.99/month
-
-Includes everything in Essential, plus:
-
-* Extended coaching conversations
-* Personalized action plans
-* Predictive insights and recommendations
-* Priority access to frontier AI models
-
-Target user:
-Users actively working toward health, fitness, sleep, or productivity goals.
-
-#### AI Health Agent — €34.99/month
-
-Includes everything in Pro, plus:
-
-* Deep analysis workflows
-* Personalized nutrition planning
-* Wearable integrations
-* Continuous monitoring and coaching loops
-* Autonomous planning and follow-up actions
-
-Target user:
-Power users seeking highly personalized and proactive coaching.
-
-### Model: Hybrid Subscription
-
-Primary Revenue Model:
-
-* Seat-based subscription
-
-Secondary Revenue Model:
-
-* Usage-based access for premium AI workflows
-* Premium AI Health Agent tier
-
-Future Opportunities:
-
-* Outcome-based coaching programs
-* Goal-specific transformation packages
-* Partner-sponsored health interventions
-
-### Pricing Philosophy
-
-The core coaching experience remains subscription-based, while high-cost AI workflows are monetized through premium tiers. This aligns customer value with AI consumption and protects long-term margins.
-
-**Goal:** Move toward outcome-oriented pricing while maintaining predictable subscription revenue and sustainable AI economics.
-
-### Pricing Strategy
-- Strategy posture: Maximize
-- Pricing model: Hybrid (base + usage)
-- Unit of work metered: Lifestyle coaching sessions completed
-- Base fee ($/month): 12.99
-- Price per unit: $0.1
-- Estimated units/user/month: 70
-- Implied revenue/user/month: $19.99
-
-### Decision Note
-This pricing structure aligns with how users perceive value from an AI lifestyle coach. Customers are not paying for prompts or tokens; they are paying for personalized coaching interactions that help them achieve meaningful lifestyle improvements.
-
-A hybrid model combines predictable subscription revenue with the flexibility to monetize higher-cost AI workflows separately. The core coaching experience remains accessible through the base subscription, while advanced capabilities such as autonomous coaching, wearable integrations, and deep analysis workflows are positioned as premium offerings.
-
-This approach supports healthy unit economics by aligning AI consumption with customer value, protecting margins through model cascading, and avoiding the over-bundling of expensive agentic features into the base plan.
-
-The pricing strategy follows a maximize posture, focusing on capturing increasing value as users progress from basic lifestyle guidance to highly personalized AI-assisted coaching and behavior-change support.
-
----
-
-## Stress Tests
-
-| Scenario | Impact on Margin | Response |
-|----------|-----------------|----------|
-| Inference costs 3x | Margin drops from 93% → 88% | Increase routing to small model, tighten prompts |
-| Heaviest segment doubles | Margin drops from 93% → 90% | Introduce usage limits and premium tier |
-| Model provider raises prices 50% | Margin drops from 93% → 91% | Multi-provider strategy and renegotiate contracts |
-
-Our economics remain resilient even under adverse AI cost scenarios.
-
----
-
-## Board One-Pager
-
-**Before (traditional Lifestyle App):**
-* Revenue/User/Month: €9.99
-* COGS/User/Month: €0.80
-* Gross Margin: ~92%
-* Value proposition:
-
-Static habit tracking and lifestyle content.
-
-**After (AI-enabled):**
-* Revenue/User/Month: €19.99
-* COGS/User/Month: €1.35
-* Gross Margin: ~90-93%
-* Value proposition:
-
-Personalized AI coaching and behavior-change support.
-
-**Net margin shift:**
-* Revenue increase: +100%
-
-Operating costs increase modestly, while remaining a small fraction of revenue due to model cascading and premium feature segmentation.
-
-Net result:
-
-* Significantly higher customer value
-* Higher retention
-* Stronger differentiation
-* Sustainable margins through cascading architecture
-
-### Narrative for the Board
-We intentionally accept higher variable AI costs because AI transforms the product from a static wellness app into a personalized lifestyle coach. Cascading architecture keeps costs predictable while premium outcome-based pricing captures the additional value created.
+Earlier versions of this case contained margin, revenue and break-even figures
+that did not reconcile with each other. They were removed, and the remaining
+assumptions were rebuilt into the single euro model above.

@@ -6,7 +6,11 @@ A web app prototype for an AI Companion product called AI Lifestyle Companion. T
 
 ## Tool Used
 
-Lovable
+Lovable (no-code prototyping)
+
+## Status
+
+A clickable concept prototype. It has not been tested with users, and the kill criteria below have not been evaluated.
 
 ## Prototype Link
 

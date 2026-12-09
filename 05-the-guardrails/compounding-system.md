@@ -1,14 +1,19 @@
 # Compounding System Design
 
+> **Status:** strategy work from a Product School AI product strategy programme
+> (June 2026). It describes a *proposed* product. Capabilities, controls and
+> figures are proposals, assumptions or targets unless stated otherwise. None
+> has been implemented at scale or measured.
+
 ## 1. Feedback Loops
 
-| Loop                  | Input                                                                                    | Output                                                                   | Compounds? | Status |
+| Loop                  | Input                                                                                    | Output                                                                   | Compounds? | Design assessment |
 | --------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------- | ------ |
-| Recursive Learning    | User feedback on recommendations, completed goals, rejected suggestions, daily check-ins | Improved recommendation prompts and personalized coaching strategies     | Y          | Active |
-| Cross-Domain Transfer | Behavioral insights from exercise, nutrition, sleep and stress coaching domains          | Reusable intervention patterns applied across multiple lifestyle domains | Y          | Active |
-| Network Intelligence  | Aggregated and anonymized user behavior data across the platform                         | Population-level insights that improve recommendations for future users  | Y          | Broken |
+| Recursive Learning    | User feedback on recommendations, completed goals, rejected suggestions, daily check-ins | Improved recommendation prompts and personalized coaching strategies     | Y          | Designed |
+| Cross-Domain Transfer | Behavioral insights from exercise, nutrition, sleep and stress coaching domains          | Reusable intervention patterns applied across multiple lifestyle domains | Y          | Designed |
+| Network Intelligence  | Aggregated and anonymized user behavior data across the platform                         | Population-level insights that improve recommendations for future users  | Y          | Gap |
 
-## 2. Live Diagnostic
+## 2. Loop Diagnostic
 
 ### Loops identified
 
@@ -16,19 +21,19 @@ Loops mapped: 3
 
 Loops that actually compound: 2
 
-Active / Broken / Missing: 2 / 1 / 0
+Designed / Gap / Missing: 2 / 1 / 0
 
 System Health: Mixed
 
-### Freeze Test
+### Model-freeze test
 
 If the underlying foundation model remained unchanged for three months, the Lifestyle Companion would still improve because user feedback, behavioral outcomes, and coaching effectiveness data continue to generate proprietary insights that improve future recommendations. The long-term moat is not the LLM itself, but the behavioral intelligence built from user interactions.
 
 ## 3. Broken Loop
 
-### Identified by Partner
+### Gap identified in peer review
 
-Network Intelligence is not fully operational because successful and unsuccessful intervention outcomes are not yet systematically aggregated across the entire user base.
+Network Intelligence would not compound, because successful and unsuccessful intervention outcomes would not be systematically aggregated across the entire user base.
 
 ### Fix Plan
 
@@ -147,9 +152,9 @@ The system must immediately escalate when:
 
 ### Risk Classification
 
-**EU AI Act Risk Tier:** Limited Risk
+**EU AI Act risk tier (working assumption):** Limited risk. This is not a legal assessment. The classification could change if the product moves towards health or mental-health claims.
 
-### Controls in Place
+### Proposed controls
 
 * Explicit user consent
 * Data minimization principles
@@ -210,24 +215,25 @@ The system must immediately escalate when:
 
 ---
 
-## Shadow AI Audit
+## Shadow AI Audit (hypotheses)
 
-### Workarounds Discovered
+The workarounds below are **hypotheses** from desk reasoning. No completed user interviews are documented for this case. Earlier "User Interview" labels were replaced pending confirmation, and spend estimates were removed as unsupported.
 
-| Workaround                                                           | Signal Source  | Signal Type    | Frequency | Spend ($/month) | Decision |
-| -------------------------------------------------------------------- | -------------- | -------------- | --------- | --------------- | -------- |
-| Users ask ChatGPT for personalized meal plans and exercise schedules | User Interview | Capability Gap | High      | $20             | Build    |
-| Users use ChatGPT as a daily accountability coach                    | Forum/Reddit   | Workflow Gap   | High      | $20             | Build    |
-| Users track nutrition in MyFitnessPal                                | User Interview | Workflow Gap   | High      | $15             | Partner  |
-| Users rely on Fitbit/Garmin insights for health tracking             | API Pattern    | Capability Gap | Medium    | $10             | Partner  |
-| Users maintain habits in Notes or external habit trackers            | Forum/Reddit   | Workflow Gap   | Medium    | $5              | Build    |
+### Hypothesised workarounds
+
+| Hypothesised workaround                                              | Assumed signal          | Signal type    | Assumed frequency | Decision |
+| -------------------------------------------------------------------- | ----------------------- | -------------- | ----------------- | -------- |
+| Users ask ChatGPT for personalized meal plans and exercise schedules | Hypothesis (unverified) | Capability gap | High              | Build    |
+| Users use ChatGPT as a daily accountability coach                    | Online forums (unverified) | Workflow gap | High            | Build    |
+| Users track nutrition in MyFitnessPal                                | Hypothesis (unverified) | Workflow gap   | High              | Partner  |
+| Users rely on Fitbit/Garmin insights for health tracking             | API pattern             | Capability gap | Medium            | Partner  |
+| Users maintain habits in Notes or external habit trackers            | Online forums (unverified) | Workflow gap | Medium          | Build    |
 
 ### Pattern Assessment
 
 * Workarounds Found: 5
 * Build Candidates: 3
 * Partner Candidates: 2
-* Adjacent Spend: $70/month
 * Dominant Signal: Personalized coaching and accountability
 
 ### Action Plan
@@ -252,10 +258,8 @@ The system must immediately escalate when:
 
 ## Roadmap Brief
 
-The Shadow AI Audit reveals that users are already building their own lifestyle coaching ecosystem using ChatGPT, MyFitnessPal, Fitbit, Garmin, and habit-tracking tools.
+The Shadow AI Audit suggests (as a hypothesis to test) that users are already building their own lifestyle coaching ecosystem using ChatGPT, MyFitnessPal, Fitbit, Garmin, and habit-tracking tools.
 
 The dominant signal is not nutrition tracking or wearable data, but personalized coaching and accountability. Users repeatedly turn to external AI tools for motivation, goal setting, behavioral guidance, and habit formation.
 
 The product roadmap should prioritize native AI coaching, adaptive habit-building workflows, and personalized recommendations while partnering with established tracking platforms rather than rebuilding them. Integrations with MyFitnessPal and wearable ecosystems can accelerate adoption, while proprietary behavioral intelligence becomes the long-term competitive advantage.
-
-Estimated adjacent spend is approximately $70 per user per month, representing a significant opportunity to consolidate fragmented user workflows into a single trusted experience.

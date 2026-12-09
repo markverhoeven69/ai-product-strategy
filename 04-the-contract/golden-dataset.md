@@ -1,5 +1,10 @@
 # Golden Dataset & Reliability Contract
 
+> **Status:** strategy work from a Product School AI product strategy programme
+> (June 2026). It describes a *proposed* product. Capabilities, controls and
+> figures are proposals, assumptions or targets unless stated otherwise. None
+> has been implemented at scale or measured.
+
 ---
 
 ## Golden Dataset
@@ -154,11 +159,13 @@ Users can actively inspect, correct, and improve recommendations.
 
 **Not enabled:**
 
-* Users adjust the confidence threshold (not exposed in the current product version)
+* Users adjust the confidence threshold (not planned for the first version)
 
 ---
 
 ## Reliability Contract
+
+The targets below are **design targets**. None has been measured.
 
 | Metric             |                    Target | Measurement                                                                             |       Alert Threshold |
 | ------------------ | ------------------------: | --------------------------------------------------------------------------------------- | --------------------: |
@@ -167,13 +174,13 @@ Users can actively inspect, correct, and improve recommendations.
 | Latency (p95)      |                    <3 sec | Production monitoring of p95 response time by endpoint                                  | >6 sec for 10 minutes |
 | Drift velocity     | <1% accuracy decline/week | 4-week rolling trend on golden dataset performance                                      |      >2% decline/week |
 
-| Metric             | Consequence                         | 💡 Tip                       |
-| ------------------ | ----------------------------------- | ---------------------------- |
-| Accuracy           | 🔍 Gold-set audit                   | 💡 Tip. The point isn't the highest number — it's a defensible number you can hit AND measure weekly. 99% sounds great but you can't ship it.
-| Hallucination Rate | ⏪ Auto-rollback + 🔍 Gold-set audit | 💡 Tip. Auto-rollback, not page. Air Canada is why — the bot speaks for the brand, and the brand pays for the lie.
-| Latency (p95)      | 📟 Page on-call                     | 💡 Tip. The only metric measured continuously. Naming the tooling here (Datadog, PagerDuty) signals SRE rigor to your CTO.
-| Drift Velocity     | 🔍 Gold-set audit                   | 💡 Tip. Triggers a gold-set audit, not a model rollback. The world changed, not the model. If you rollback, you ship yesterday's truth.
-| HITL Trigger       | 👤 Human queue                      | 💡 Tip. Without "feeds back into the gold set," HITL is a crutch. With it, every correction becomes a training signal. That's the M2 flywheel connection.
+| Metric             | Consequence when the threshold trips | Rationale |
+| ------------------ | ------------------------------------ | --------- |
+| Accuracy           | Golden-dataset audit | A target the team can defend and measure every week |
+| Hallucination rate | Automatic rollback and golden-dataset audit | Unsupported health claims speak for the brand |
+| Latency (p95)      | Page the technical owner | The only metric monitored continuously |
+| Drift velocity     | Golden-dataset audit, not a rollback | Drift usually means the world changed, not the model |
+| Human-review trigger | Human review queue | Reviewed corrections feed back into the golden dataset |
 
 ## HITL Architecture
 
@@ -211,13 +218,13 @@ A human enters the loop when:
 
 ## Red-Team Findings
 
-### Failure mode identified by partner
+### Failure mode identified in peer review
 
-The AI performed well on standard lifestyle coaching questions but occasionally provided overly confident recommendations when users combined multiple symptoms (fatigue, poor sleep, low mood, weight gain) that could indicate an underlying medical condition.
+A peer red-team review of the concept identified a failure mode: the AI could give overly confident recommendations when users combined multiple symptoms (fatigue, poor sleep, low mood, weight gain) that could indicate an underlying medical condition.
 
-### Mitigation
+### Proposed mitigations
 
-* Added medical-risk detection layer.
-* Lower confidence threshold for symptom-cluster scenarios.
-* Introduced mandatory escalation recommendations for possible medical conditions.
-* Added new adversarial test cases to the golden dataset.
+* A medical-risk detection layer.
+* A lower confidence threshold for symptom-cluster scenarios.
+* Mandatory escalation recommendations for possible medical conditions.
+* New adversarial test cases in the golden dataset.
