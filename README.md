@@ -82,9 +82,12 @@ safety layer is recommended from the first pilot; it is not yet implemented.
 - **Personalisation** comes from continuity across goals, habits and progress.
 - **Cost-aware routing:** simple tasks to a small model, complex coaching to a
   frontier model.
-- **Evaluation design:** a 10-case golden dataset covering safety, realism,
-  contradictions and continuity, with thresholds and defined consequences.
-  Designed, not yet run.
+- **Evaluation design:** ten golden-dataset scenarios as an **initial,
+  illustrative test set** (safety, realism, contradictions, continuity). Any
+  conclusion about accuracy or hallucination rates would need a larger,
+  stratified dataset and repeated runs. Severe safety failures are a blocking
+  release gate, separate from quality objectives; safety escalation works
+  independently of the (uncalibrated) confidence score. Designed, not yet run.
 
 See [`04-the-contract/`](04-the-contract/) and
 [`05-the-guardrails/`](05-the-guardrails/).
@@ -110,7 +113,8 @@ See [`04-the-contract/`](04-the-contract/) and
 
 **Economics (illustrative, assumption-based):** proposed tiers of €12.99,
 €19.99 and €34.99 per month. Estimated variable product COGS is about **€1.31
-per active user per month**, of which AI inference is about **$0.45 (≈ €0.41
+per active user per month** at one baseline usage profile (not a validated
+tier-specific cost model), of which AI inference is about **$0.45 (≈ €0.41
 at the ECB reference rate of 9 December 2026)**. Contribution margin and
 profitability are **not modelled**; no margin, revenue or break-even figure is
 claimed. See [`03-the-margin/cost-curve.md`](03-the-margin/cost-curve.md) and

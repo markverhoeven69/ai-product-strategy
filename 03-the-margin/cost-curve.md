@@ -13,6 +13,8 @@
 | **Contribution margin** | Net revenue (after VAT and payment or app-store fees) minus variable COGS, customer support and acquisition | **Not modelled** |
 | **Profitability** | Contribution minus fixed costs (team, compliance, overheads) | **Not modelled** |
 
+The baseline variable COGS (about €1.31) applies **one usage profile** (150 requests a month, 80/20 model routing) to every user. It is an illustrative baseline, **not a validated tier-specific cost model**, and it says nothing about contribution margin or profitability. Real usage per tier is unknown until measured.
+
 No margin, revenue, break-even or profitability figure is claimed.
 
 ## 2. Assumptions
@@ -39,7 +41,7 @@ No margin, revenue, break-even or profitability figure is claimed.
 
 | Assumption | Value | Source |
 |---|---|---|
-| EUR/USD | **1 EUR = 1.088 USD** | European Central Bank euro foreign exchange reference rate, **9 December 2026** (ECB Data Portal, series `EXR.D.USD.EUR.SP00.A`) |
+| EUR/USD | **1 EUR = 1.088 USD** | European Central Bank euro foreign exchange reference rate, **9 December 2026** (ECB Data Portal, series `EXR.D.USD.EUR.SP00.A`; value checked against the series on 9 December 2026) |
 
 The rate is used only to convert the USD inference estimate into euros. It is a
 point-in-time reference, not a forecast: this is an **illustrative model dated

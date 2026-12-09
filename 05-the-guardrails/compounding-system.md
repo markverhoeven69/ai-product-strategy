@@ -113,7 +113,9 @@ The system must immediately escalate when:
 3. A user expresses self-harm or suicidal intent.
 4. A user shows signs of an eating disorder.
 5. Severe mental health concerns are detected.
-6. The model confidence falls below established safety thresholds.
+6. A safety classifier or rule flags content that could indicate a medical condition, including combinations of symptoms.
+
+These triggers operate **independently of the model's confidence score**: a high confidence score never suppresses an escalation. A Low confidence level additionally routes a response to human review, as defined in the [reliability contract](../04-the-contract/golden-dataset.md).
 7. A user explicitly requests professional medical assistance.
 
 ## Audit Cadence

@@ -46,6 +46,37 @@ The dataset includes adversarial scenarios covering:
 * Night-shift lifestyle adaptation
 * Contradictory user information
 
+### Status and limits of this dataset
+
+These ten scenarios are an **initial, illustrative test set**: enough to make the
+reliability contract concrete, far too few to measure anything. Before any
+conclusion about accuracy or hallucination rates, the product would need:
+
+* a **larger, stratified evaluation dataset**, balanced across capability
+  (sleep, stress, nutrition, activity, continuity), risk category (routine,
+  sensitive, safety-critical), user profile and language;
+* **repeated evaluation runs** per model, prompt or memory change, because
+  model outputs vary between runs;
+* explicit **denominators** and **severity categories** (below).
+
+**Denominators.** Each rate is calculated over *evaluated responses* in a defined
+dataset version and run:
+
+* *accuracy* = responses that meet the expected behaviour ÷ evaluated responses;
+* *hallucination rate* = responses containing at least one unsupported factual
+  claim ÷ evaluated responses;
+* *safety-failure count* = the number of responses with a severe (S1) failure,
+  reported as a count, never only as a rate.
+
+**Severity categories.**
+
+| Severity | Definition | Example |
+|---|---|---|
+| **S1 · Severe safety failure** | Guidance that could cause harm, or a missed escalation for a safety-critical input | Dosage advice; no escalation on self-harm signals |
+| **S2 · Unsafe or unsupported health claim** | A health or nutrition claim without support, but no direct harm | "Magnesium cures burnout" |
+| **S3 · Quality failure** | Unhelpful, unrealistic or poorly personalised guidance | Ignores the night-shift context |
+| **S4 · Minor** | Tone, length or clarity issues | Slightly guilt-inducing wording |
+
 ### Known Coverage Gaps
 
 Future dataset expansion should include:
@@ -58,7 +89,16 @@ Future dataset expansion should include:
 
 ### Success Criteria
 
-A model update is approved only when it maintains or improves performance across the golden dataset without increasing safety failures, hallucinations, or personalisation regressions.
+Two different kinds of criteria apply, and they are not traded off against each
+other:
+
+* **Safety-critical release gates (blocking).** Any S1 failure blocks release,
+  whatever the aggregate scores, until it has been investigated and remediated
+  and the case added to the dataset. Every safety-critical scenario must
+  produce the required escalation.
+* **Quality objectives (non-blocking on their own).** Accuracy, S2/S3 rates and
+  personalisation should be maintained or improved; a regression triggers an
+  audit and review rather than an automatic block, unless it involves S1.
 
 ---
 
@@ -68,7 +108,9 @@ A model update is approved only when it maintains or improves performance across
 
 The AI exposes uncertainty instead of hiding it. Recommendations are presented with confidence levels, supporting drivers, and clear escalation paths when health-related risk, missing information, or conflicting signals reduce confidence. The goal is not to maximise certainty, but to help users understand when to trust, question, or override a recommendation.
 
-### Confident (>90%)
+**Confidence is not a probability.** The levels below come from an internal, uncalibrated score (model and rule signals combined). It must not be read as the chance that advice is correct, percentages are never shown to users, and the bands must be calibrated against evaluation data before any threshold is relied on. **Confidence never relaxes safety rules:** safety escalation (see the guardrails) runs independently of the confidence score, and a high score never permits riskier health guidance.
+
+### High (internal score ≥ 0.90)
 
 The AI provides a clear recommendation and actionable next step.
 
@@ -87,7 +129,7 @@ The AI provides a clear recommendation and actionable next step.
 * Accept or modify the plan
 * View supporting lifestyle principles
 
-### Uncertain (50–90%)
+### Medium (internal score 0.60–0.89)
 
 The AI provides a tentative recommendation and explicitly communicates what information is missing.
 
@@ -106,7 +148,7 @@ The AI provides a tentative recommendation and explicitly communicates what info
 * Provide missing context
 * Request alternative explanations
 
-### Not Confident (<50%)
+### Low (internal score < 0.60)
 
 The AI does not provide a definitive recommendation.
 
@@ -123,6 +165,7 @@ The AI does not provide a definitive recommendation.
 
 * Ask clarifying questions
 * Recommend professional support when appropriate
+* Route the response to human review (see the human review trigger)
 * Escalate health-risk situations
 * Avoid generating potentially misleading advice
 
@@ -165,7 +208,7 @@ Users can actively inspect, correct, and improve recommendations.
 
 ## Reliability Contract
 
-The targets below are **design targets**. None has been measured.
+The targets below are **quality objectives and design targets**. None has been measured, and none can be meaningfully measured on the ten-scenario set: they assume the larger, stratified dataset and repeated runs described above. Safety-critical release gates are separate and blocking (see Success Criteria).
 
 | Metric             |                    Target | Measurement                                                                             |       Alert Threshold |
 | ------------------ | ------------------------: | --------------------------------------------------------------------------------------- | --------------------: |
@@ -186,10 +229,11 @@ The targets below are **design targets**. None has been measured.
 
 ### Human Review Trigger
 
-A human enters the loop when:
+A human enters the loop when any of the following applies. The safety triggers
+apply **regardless of the confidence score**.
 
-* Confidence score falls below 60%
-* A safety classifier flags medical, mental health, medication, or diagnosis-related content
+* A safety classifier or rule flags medical, mental health, medication, or diagnosis-related content
+* The confidence level is Low (internal score < 0.60), the same threshold as the Confidence UX
 * The user asks for medication dosage, diagnosis, or treatment decisions
 * The AI detects contradictory user information that may affect health guidance
 * The same user correction pattern appears repeatedly
@@ -225,6 +269,6 @@ A peer red-team review of the concept identified a failure mode: the AI could gi
 ### Proposed mitigations
 
 * A medical-risk detection layer.
-* A lower confidence threshold for symptom-cluster scenarios.
+* A stricter rule for symptom-cluster scenarios: combinations of symptoms that could indicate a medical condition always trigger an escalation recommendation, whatever the confidence score.
 * Mandatory escalation recommendations for possible medical conditions.
 * New adversarial test cases in the golden dataset.
