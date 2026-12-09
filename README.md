@@ -152,3 +152,5 @@ validate willingness to pay per tier.
 [`06-the-pitch`](06-the-pitch/)
 
 Part of the [portfolio of Mark Verhoeven](https://github.com/markverhoeven69).
+
+[← Previous: 04 Business Architecture & Integration](https://github.com/markverhoeven69/digital-architecture-integration-case) · [Portfolio overview](https://github.com/markverhoeven69/markverhoeven69)
