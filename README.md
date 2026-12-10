@@ -1,5 +1,7 @@
 # AI Lifestyle Companion
 
+<img src="assets/cover.png" width="100%" alt="Case 05 cover: AI Lifestyle Companion, AI product strategy, economics and safety. A loop of context, action and feedback around trusted actions, inside safety boundaries. Educational case, prototype.">
+
 ### AI product strategy, economics and safety boundaries
 
 **Portfolio case:** 05 of 5
